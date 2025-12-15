@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EV Sharing Platform</title>
+<link href="owner.css" rel="stylesheet" />
+</head>
+<body>
+<header>
+  <h1>EV Sharing Platform</h1>
+  <p>Share your EV, earn tokens, and help the community go green!</p>
+</header>
+
+<main>
+  <section id="form-section">
+    <h2>Share Your EV</h2>
+    <form id="evForm">
+       <label>
+Owner Name:
+ <input type="text" id="ownerName" required placeholder="Your Name" />
+ </label>
+  <label>
+    Vehicle Type:
+    <select id="vehicleType" required>
+      <option value="">Select</option>
+      <option value="2wheeler">2-Wheeler</option>
+      <option value="4wheeler">4-Wheeler</option>
+   </select>
+  </label>
+
+  <!-- Only visible for 2-wheelers -->
+  <label id="ev2WheelerLabel" style="display:none;">
+    Select 2-Wheeler Model:
+    <select id="ev2WheelerModel">
+      <option value="">Select Model</option>
+      <option value="Ola S1">Ola S1</option>
+      <option value="Ather 450X">Ather 450X</option>
+      <option value="Hero Electric Optima">Hero Electric Optima</option>
+ <option value="Bajaj Chetak">Bajaj Chetak</option>
+ </select>
+ </label>
+
+<!-- Visible for 4-wheelers & initial state -->
+  <label id="evModelLabel">
+   EV Model:
+    <input type="text" id="evModel" required placeholder="EV Model" />
+  </label>
+  
+  <!-- Keep your other fields below as before -->
+  <label>
+    Free Time Slot:
+    <input type="datetime-local" id="timeSlotStart" required /> to 
+    <input type="datetime-local" id="timeSlotEnd" required />
+  </label>
+  <label>
+    Battery Level (%):
+    <input type="number" min="0" max="100" id="batteryLevel" required />
+  </label>
+  <label>
+   Range Left (km):
+    <input type="number" min="0" id="rangeLeft" required />
+  </label>
+  <button type="submit">Share EV</button>
+</form>
+
+  </section>
+
+  <section id="shared-evs-section">
+    <h2>Available EVs for Sharing</h2>
+    <div id="evList">
+      <!-- Shared EVs will appear here -->
+      <p>No EVs shared yet. Be the first!</p>
+    </div>
+  </section>
+
+  <section id="tokens-section">
+    <h2>Your Credit Tokens</h2>
+    <p>Earn token credits when you share your EV. Tokens can be used for discounts or future perks.</p>
+    <p><strong id="tokenCount">You have 0 tokens.</strong></p>
+
+    
+    
+
+<button id="goToPickup">Enter Pickup Point</button>
+
+<script>
+  document.getElementById("goToPickup").addEventListener("click", function() {
+    window.location.href = "";
+  });
+</script>
+
+
+  </section>
+</main>
+<script>
+document.getElementById('vehicleType').addEventListener('change', function() {
+ var type = this.value;
+ var twoWheelerLabel = document.getElementById('ev2WheelerLabel');
+ var evModelLabel = document.getElementById('evModelLabel');
+
+ if (type === '2wheeler') {
+ twoWheelerLabel.style.display = 'block';
+   evModelLabel.style.display = 'none';
+    document.getElementById('ev2WheelerModel').required = true;
+    document.getElementById('evModel').required = false;
+ } else if (type === '4wheeler') {
+ twoWheelerLabel.style.display = 'none';
+ evModelLabel.style.display = 'block';
+ document.getElementById('ev2WheelerModel').required = false;
+   document.getElementById('evModel').required = true;
+   } else {
+    twoWheelerLabel.style.display = 'none';
+    evModelLabel.style.display = 'block';
+    document.getElementById('ev2WheelerModel').required = false;
+    document.getElementById('evModel').required = true;
+  }
+});
+</script>
+
+
+<script src="owner.js"></script>
+</body>
+</html>
+
+

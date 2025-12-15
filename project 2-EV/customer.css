@@ -1,0 +1,276 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f4ff 0%, #eafcf6 100%);
+  margin: 0;
+  padding: 0;
+  color: #333;
+  position: relative;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  z-index: 0;
+  opacity: 0.19;
+  background: url('https://svgshare.com/i/ytj.svg') no-repeat right top, url('https://svgshare.com/i/ysJ.svg') no-repeat left bottom;
+  background-size: 420px, 320px;
+  pointer-events: none;
+}
+
+header {
+  text-align: center;
+  padding: 35px 0 18px 0;
+  z-index: 1;
+  position: relative;
+}
+
+header h1 {
+  color: #2783c6;
+  font-size: 2.6em;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+  text-shadow: 0 3px 12px rgba(39,131,198,0.12);
+}
+
+#filterButtons {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 27px;
+  z-index: 1;
+  position: relative;
+}
+
+#filterButtons button {
+  background: linear-gradient(90deg, #2783c6 0%, #43e97b 100%);
+  border: none;
+  color: white;
+  border-radius: 24px;
+  padding: 12px 38px;
+  margin: 0 8px;
+  font-size: 1.04em;
+  font-weight: bold;
+  box-shadow: 0 2px 12px rgba(39,131,198,0.13);
+  cursor: pointer;
+  transition: background 0.14s, transform 0.21s;
+  outline: none;
+}
+#filterButtons button:hover {
+  background: linear-gradient(90deg, #43e97b 40%, #2783c6 100%);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.ev-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 38px;
+  justify-content: center;
+  margin: 32px auto 34px auto;
+  max-width: 1150px;
+  z-index: 1;
+  position: relative;
+}
+
+.ev-card {
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 6px 32px rgba(44,62,80,0.09);
+  border: 1.5px solid #e5e9f2;
+  width: 100%;
+  min-width: 240px;
+  max-width: 345px;
+  padding: 18px 22px 16px 22px;
+  transition: box-shadow 0.22s, transform 0.22s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.ev-card:hover {
+  box-shadow: 0 12px 44px rgba(67,233,123,0.19), 0 6px 32px rgba(39,131,198,0.09);
+  transform: translateY(-6px) scale(1.03);
+}
+.ev-card img {
+  width: 100%;
+  max-width: 275px;
+  height: 140px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 1px solid #eafcf6;
+  background: #f8fafc;
+  box-shadow: 0 2px 11px rgba(39,131,198,0.04);
+}
+.ev-card strong {
+  color: #2783c6;
+  font-size: 1.16em;
+  font-weight: 700;
+  margin-bottom: 2px;
+  display: block;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.ev-card p {
+  margin: 3px 0 0 0;
+  text-align: center;
+  font-size: 0.98em;
+  color: #555;
+}
+
+#evDetails {
+  background: #fff;
+  padding: 36px 40px;
+  max-width: 580px;
+  margin: 32px auto 24px auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 28px rgba(44,62,80,0.08);
+  text-align: left;
+  z-index: 1;
+  position: relative;
+}
+#evDetails h2 {
+  color: #2783c6;
+  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 1.5em;
+}
+#evDetails p {
+  margin: 10px 0;
+  font-size: 1.09em;
+  color: #3b4252;
+}
+#bookEV {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+  border: none;
+  padding: 15px 32px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+  display: block;
+  margin: 20px auto 0;
+  box-shadow: 0 2px 12px rgba(39,131,198,0.09);
+  transition: background 0.13s, transform 0.13s;
+}
+#bookEV:hover {
+  background: linear-gradient(90deg, #2783c6 0%, #43e97b 100%);
+  transform: scale(1.05);
+}
+#bookingPopup {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(43, 105, 64, 0.57);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: popupFadeIn 0.6s;
+}
+@keyframes popupFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.popup-content {
+  background: linear-gradient(135deg, #f3fff3 0%, #e8f9fd 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 52px rgba(67, 233, 123, 0.33);
+  padding: 46px 32px 32px 32px;
+  text-align: center;
+  position: relative;
+  width: 370px;
+  animation: slideUp 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes slideUp {
+  from { transform: translateY(110px) scale(0.89); opacity: 0;}
+  to { transform: translateY(0) scale(1); opacity: 1;}
+}
+.tree-animation {
+  position: relative;
+  width: 100px;
+  height: 120px;
+  margin: 0 auto 10px auto;
+}
+.tree-trunk {
+  position: absolute;
+  left: 48px;
+  bottom: 14px;
+  width: 16px;
+  height: 60px;
+  background: #94774a;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #6d5b38 inset;
+}
+.tree-leaves {
+  position: absolute;
+  left: 50px; bottom: 70px;
+  width: 62px; height: 62px;
+}
+.leaf {
+  position: absolute;
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  background: #43e97b;
+  box-shadow: 0 0 10px #43e97b55;
+  animation: leafMove 2.5s infinite;
+}
+.leaf1 { left: -10px; top: 0; animation-delay: 0.1s; }
+.leaf2 { left: 22px; top: -6px; background: #2783c6; animation-delay: 0.4s;}
+.leaf3 { left: 7px; top: 22px; background: #38f9d7; animation-delay: 1.2s;}
+.leaf4 { left: 28px; top: 24px; background: #43e97b; animation-delay: 1.8s;}
+.leaf5 { left: 17px; top: 9px; background: #55e5c0; animation-delay: 2.1s;}
+@keyframes leafMove {
+  0%,100% { transform: scale(1) rotate(0deg);}
+  50% { transform: scale(1.08) rotate(-12deg);}
+}
+.sun {
+  position: absolute;
+  right: -21px; top: -33px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 23px 23px, #fffe59 0%, #f7e96b 80%);
+  box-shadow: 0 0 30px 7px #ffe43b88;
+  animation: sunMove 3s infinite;
+}
+@keyframes sunMove {
+  0%,100% { top: -33px; right: -21px; }
+  25% { top: -41px; right: -17px; }
+  50% { top: -35px; right: -25px;}
+  75% { top: -27px; right: -19px;}
+}
+.popup-message {
+  color: #2783c6;
+  font-size: 1.18em;
+  font-weight: 500;
+  margin: 18px 0 11px 0;
+}
+.popup-message strong {
+  color: #43e97b;
+  font-size: 1.31em;
+  font-weight: 700;
+}
+#closePopup {
+  margin-top: 22px;
+  background: #2783c6;
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 10px 35px;
+  font-size: 1.09em;
+  font-weight: bold;
+  box-shadow: 0 2px 12px rgba(39,131,198,0.08);
+  cursor: pointer;
+  transition: background 0.22s;
+  animation: popupBtnPulse 1.5s infinite;
+}
+#closePopup:hover {
+  background: #43e97b;
+  color: #222e3c;
+  transform: scale(1.05);
+}
+@keyframes popupBtnPulse {
+  0%,100% { transform: scale(1);}
+  52% { transform: scale(1.09);}
+}
